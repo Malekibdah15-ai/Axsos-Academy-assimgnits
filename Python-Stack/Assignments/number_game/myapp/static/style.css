@@ -1,0 +1,23 @@
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.box {
+    display: inline-block;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.too-low {
+    background-color: red;
+}
+
+.too-high {
+    background-color: red;
+}
+
+.correct {
+    background-color: green;
+}

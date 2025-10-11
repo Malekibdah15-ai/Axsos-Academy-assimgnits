@@ -1,43 +1,35 @@
 from django.shortcuts import render, redirect
+from django.utils import timezone
 import random
-from time import strftime
 
 def index(request):
-    if 'gold' not in request.session:
+    if not request.session.get('gold'):
         request.session['gold'] = 0
-    
-    if 'activities' not in request.session:
+    if not request.session.get('activities'):
         request.session['activities'] = []
-    
     return render(request, 'index.html')
 
 def process_money(request):
-    if request.method == 'post':
-        location = request.post['location']
-        gold_earned = 0
-        color = 'green'
-    if location == 'farm':
-        gold_earned = random.randint(10, 20)
-    elif location == 'cave':
-        gold_earned = random.randint(5, 10)
-    elif location == 'house':
-        gold_earned = random.randint(2, 5)
-    elif location == 'quest':
-            gold_earned = random.randint(-50, 50)
-            if gold_earned < 0:
-                color = 'red'
-    
-    request.session['gold'] += gold_earned
-    
-           
-    if gold_earned >= 0:
-        message = f"Earned {gold_earned} golds from the {location}! ({strftime('%Y-%m-%d %H:%M:%S')})"
-    else:
-        message = f"Lost {abs(gold_earned)} golds on a {location}! ({strftime('%Y-%m-%d %H:%M:%S')})"
-    
-           
-    activities = request.session['activities']
-    activities.insert(0, {'message': message, 'color': color})
-    request.session['activities'] = activities
-    
-    return redirect('/')  
+    if request.method == 'POST':
+        location = request.POST.get('location')
+        gold = 0
+        time = timezone.now().strftime("%B %dth %Y %I:%M %p")
+        if location == 'farm':
+            gold = random.randint(10, 20)
+        elif location == 'cave':
+            gold = random.randint(5, 10)
+        elif location == 'house':
+            gold = random.randint(2, 5)
+        elif location == 'quest':
+            gold = random.randint(-50, 50)
+
+        request.session['gold'] += gold
+        activity = {
+            'amount': gold,
+            'time': time,
+            'message': f"You entered a {location} and earned {gold} gold" if gold >= 0 else f"You failed a {location} and lost {-gold} gold"
+        }
+        request.session['activities'].insert(0, activity)
+        request.session.modified = True
+        return redirect('/')
+    return redirect('/')
