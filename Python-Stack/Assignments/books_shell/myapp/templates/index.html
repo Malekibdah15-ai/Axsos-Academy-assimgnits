@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books & Authors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+    <div class="container mx-auto mt-6 p-4">
+        <div class="flex gap-6">
+            <div class="flex-1 bg-gray-50 p-4 rounded-lg shadow">
+                <h2 class="text-2xl font-bold mb-4">Add an Author</h2>
+                <form action="/authors" method="POST" class="space-y-4">
+                    {% csrf_token %}
+                    <div>
+                        <label for="first_name" class="block text-sm font-medium text-gray-700">First Name</label>
+                        <input type="text" name="first_name" id="first_name" class="mt-1 p-2 w-full border rounded-md">
+                    </div>
+                    <div>
+                        <label for="last_name" class="block text-sm font-medium text-gray-700">Last Name</label>
+                        <input type="text" name="last_name" id="last_name" class="mt-1 p-2 w-full border rounded-md">
+                    </div>
+                    <div>
+                        <label for="Notes" class="block text-sm font-medium text-gray-700">Notes</label>
+                        <textarea name="Notes" id="Notes" class="mt-1 p-2 w-full border rounded-md h-24"></textarea>
+                    </div>
+                    <button type="submit" class="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600">Add</button>
+                </form>
+            </div>
+
+            <div class="flex-2 bg-gray-50 p-4 rounded-lg shadow">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-gray-200">
+                            <th class="p-2 border-b">ID</th>
+                            <th class="p-2 border-b">Name</th>
+                            <th class="p-2 border-b">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for author in authors %}
+                        <tr class="hover:bg-gray-100">
+                            <td class="p-2 border-b">{{ author.id }}</td>
+                            <td class="p-2 border-b">{{ author.first_name }} {{ author.last_name }}</td>
+                            <td class="p-2 border-b"><a href="/authors/{{author.id}}" class="text-blue-500 hover:underline">View</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>1.9sFast

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>Document</title>
+</head>
+<body>
+    <div class="rectangle">
+        <h1>All Shows</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Network</th>
+                    <th>Release Date</th>
+                    <th>action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for serie in series %}
+                <tr>
+                    <td>{{ serie.id }}</td>
+                    <td>{{ serie.Title }}</td>
+                    <td>{{ serie.Network }}</td>
+                    <td>{{ serie.Release_Date }}</td>
+                    <td><a href="{{serie.id}}">Show</a></td>
+                    <td><a href="{{ serie.id }}">edit</a></td>
+                    <td><a href="{{ serie.id }}">Delete</a></td>
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="/shows/new">Add a New Show</a>
+    </div>
+</body>
+</html>

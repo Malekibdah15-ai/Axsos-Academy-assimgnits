@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>TV Show {{ serie.id }}</h1>
+    <p>Title {{ serie.Title }}</p>
+    <p>Network {{ serie.Network }}</p>
+    <p>Release Date {{ serie.Release_Date }}</p>
+    <p>Description {{ serie.Description  }}</p>
+
+    <a href="/shows">Go Back</a>
+    <a href="/shows/{{ serie.id }}/edit">Edit</a>
+</body>
+</html>
