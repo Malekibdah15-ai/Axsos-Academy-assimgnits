@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>add new show</h1>
+    <form action="/shows/create" method="POST">
+        {% csrf_token %}
+
+        <label for="title">Title</label>
+        <input class="rectangle" type="text" name="title">
+
+        <label for="network">Network</label>
+        <input class="rectangle" type="text" name="Network">
+
+        <label for="release date">Release Date</label>
+        <input class="rectangle" type="date" name="release_date">
+
+        <label for="desc">Description</label>
+        <textarea name="desc"></textarea>
+
+
+        <button>create</button>
+        <a href="/show/{serie.id}">Go Back</a>
+    </form>
+
+    {% if messages %}
+    <ul>
+        {% for message in messages %}
+        <li>
+            {% if message.tags %}  {% endif %}
+            {{ message }}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</body>
+
+</html>
