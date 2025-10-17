@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>Are you sure you want to delete the following course ?</h1>
+
+    <p> Name: {{ curses.Name }}</p>
+    <p>Description: {{ curses.description }}</p>
+
+    <form action="/remove" method='POST'>
+        {% csrf_token %}
+        <button>Yes i want to delete this</button>
+    </form>
+    <form action="/" method="get">
+
+        <button>No</button>
+    </form>
+</body>
+
+</html>

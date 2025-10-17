@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="/message" method="post">
+        {% csrf_token %}
+        <label for="post">post a message</label>
+        <input type="text" name="post">
+
+        <button>post a message</button>
+    </form>
+    
+    {% for msg in all_messages %}
+        <div style="margin-bottom: 20px;">
+            <p><strong>{{ msg.user.first_name }}</strong>: {{ msg.message }} ({{ msg.created_at|date:"M d, Y H:i" }})</p>
+
+            {% for comment in msg.comments.all %}
+                <p style="margin-left: 30px;">
+                    💬 <strong>{{ comment.user.first_name }}</strong>: {{ comment.comment }}
+                </p>
+            {% endfor %}
+
+            <form action="{%  urls 'post_comment' msg.id %}" method="POST" style="margin-left: 30px;">
+                {% csrf_token %}
+                <input type="text" name="comment" >
+                <button type="submit">Comment</button>
+            </form>
+        </div>
+        <hr>
+    {% endfor %}
+</body>
+</html>
