@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>welcome {{ user_name }}</p>
+    <h1>{{ book.title }}</h1>
+    <p>adedd by {{ book.uploded_by.first_name }} {{ book.uploded_by.last_name }}</p>
+    <p>adedd at {{ book.created_at }}</p>
+    <p>last updated {{ book.updated_at }}</p>
+    <p> {{ book.description }} </p>
+
+    {% for favorite in user_favorite %}
+    <p>{{ favorite.first_name }} {{ favorite.last_name }}</p>
+    {% endfor %}
+
+    <form action="/remove/{{book.id}}" method="POST">
+        {% csrf_token %}
+        <button>dellete</button>
+    </form>
+
+    <form action="/update/{{book.id}}" method="POST">
+        {% csrf_token %}
+        <button>update</button>
+    </form>
+
+</body>
+</html>
